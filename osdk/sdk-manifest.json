@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-722-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7220",
+  "ontologySha256": "2f84a1a62f0abe47b21c3ce202083f1f5eea57e895b9d2e216b58b62bfb20f86",
+  "ontologyMetadataSha256": "caaa4ad9f8aee5a6af7f9469386875e8c589917faf7d6c73fbcef9aefe891623",
+  "sdkTreeSha256": "405f595a1c04b3a9baa1103625ceabc0a5c5b325f8fa9dec9725d15241fb1243",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ca67e7ac8678789102fc905ca642fa6c2b87350e0cb07b3f45d38a00284d86c4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6eb6b1350410bc0b82f7d89abb0610894a72b9f2b6b049f73bfcc5b037148095"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1056a3c5b06b30c429447c6d9e32412c5b5d57f0ac421b603f5d893a264b6a9c"
+    },
+    {
+      "path": "sdk/ontology/actions/appendGovernanceLedgerEntry.ts",
+      "sha256": "efd0b3b76a2e60f0f515f2aa5a31e42b55017d337deb0c5874f73a1bcadc72e4"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "cdefed6511c60595cc83d1793eae64f44178fbe98d5fac3932f3d116d178214d"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateEthicsReview.ts",
+      "sha256": "6c5ecc1baa1daa2e0bce9f61900706de7dc9b6987d3d7a4f705f69f4c8be177b"
+    },
+    {
+      "path": "sdk/ontology/actions/publishFindingsReport.ts",
+      "sha256": "d80a6083385552bd1808ecf62d1888819cf7256f138905366b981626e5fdf5e6"
+    },
+    {
+      "path": "sdk/ontology/actions/screenReproducibilityRisk.ts",
+      "sha256": "9f6ec257138e877a35bc83b50de76e11f4bcf82ab5d43af35ade00be9904f91a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitStudyIntake.ts",
+      "sha256": "cd623892b8c563e5868da32370d17af5dbef3eeaa477b8820d4ca13f07fb6e64"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "28af442c2b151e72c3b3adc3fe26d3c8a339cb4f21b53d5b27f44ddb21e7afbc"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d68e90db63476bd0f9e9d99cad0f07958a8dede585b5ca8d8f696a2d8008af08"
+    },
+    {
+      "path": "sdk/ontology/objects/EthicsReview.ts",
+      "sha256": "44d788a55cd31b33d04f603ba277684a7b0e6c881c161a9ef47d681e772a02e1"
+    },
+    {
+      "path": "sdk/ontology/objects/FindingsReport.ts",
+      "sha256": "4f39629d113cea7288548cb12604be4e622d052db2eb931b043d7075e8bc6b72"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceLedger.ts",
+      "sha256": "c8d53509aa2ff6edf2e43cd081c2239cf795a36e0dd1453559912ae342140d1f"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "42d01b1c8282c68ceec121e525e5be9649b8e7cb14972d160057c749fecc03f2"
+    },
+    {
+      "path": "sdk/ontology/objects/ReproducibilityScreening.ts",
+      "sha256": "20a470d6a844f1cdf1626c31dd4a260d3210b46045c5e171331297dbe3b2f0f3"
+    },
+    {
+      "path": "sdk/ontology/objects/StudyIntake.ts",
+      "sha256": "9c2c426dbe15fdf91bfa4a632af3183d5c161dabf11708af6b71e246d71d1ef2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

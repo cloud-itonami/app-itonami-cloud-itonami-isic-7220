@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7220
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rdsocialsciencesisic7220.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7220")
+  (:iri-base "https://itonami.cloud/ns/rd-social-sciences-isic-7220#")
+
+  (class :rd-social-sciences-isic-7220/StudyIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:rd-social-sciences-isic-7220/DomainGovernedArtifact])
+    (:primary-key :rd-social-sciences-isic-7220/entityId)
+    (:required [:rd-social-sciences-isic-7220/entityId :rd-social-sciences-isic-7220/title :rd-social-sciences-isic-7220/abstract :rd-social-sciences-isic-7220/disciplineCode :rd-social-sciences-isic-7220/submittedAt :rd-social-sciences-isic-7220/isApproved])
+    (:invariant "A StudyIntake must transition through intake → regulatory-assessment → reproducibility-screening → ethics-review → findings-publication in s")
+    (:meaning "governor"))
+
+  (class :rd-social-sciences-isic-7220/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:rd-social-sciences-isic-7220/DomainGovernedArtifact])
+    (:primary-key :rd-social-sciences-isic-7220/entityId)
+    (:required [:rd-social-sciences-isic-7220/entityId :rd-social-sciences-isic-7220/jurisdiction :rd-social-sciences-isic-7220/complianceScore :rd-social-sciences-isic-7220/findings :rd-social-sciences-isic-7220/assessedAt :rd-social-sciences-isic-7220/isCompliant])
+    (:invariant "A StudyIntake cannot proceed to reproducibility screening unless its RegulatoryAssessment.isCompliant is true for every linked jurisdiction.")
+    (:meaning "invariant"))
+
+  (class :rd-social-sciences-isic-7220/ReproducibilityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:rd-social-sciences-isic-7220/DomainGovernedArtifact])
+    (:primary-key :rd-social-sciences-isic-7220/entityId)
+    (:required [:rd-social-sciences-isic-7220/entityId :rd-social-sciences-isic-7220/riskLevel :rd-social-sciences-isic-7220/dataAvailabilityScore :rd-social-sciences-isic-7220/methodologyClarity :rd-social-sciences-isic-7220/screenedAt])
+    (:invariant "A StudyIntake involving human subjects (participantCount > 0) cannot produce a FindingsReport unless its EthicsReview.isCleared is true.")
+    (:meaning "invariant"))
+
+  (class :rd-social-sciences-isic-7220/EthicsReview
+    (:extends [:kotoba/Resource])
+    (:implements [:rd-social-sciences-isic-7220/DomainGovernedArtifact])
+    (:primary-key :rd-social-sciences-isic-7220/entityId)
+    (:required [:rd-social-sciences-isic-7220/entityId :rd-social-sciences-isic-7220/reviewBoardId :rd-social-sciences-isic-7220/participantCount :rd-social-sciences-isic-7220/consentProtocol :rd-social-sciences-isic-7220/reviewedAt :rd-social-sciences-isic-7220/isCleared])
+    (:invariant "Every published FindingsReport must have a non-null dataRepositoryUrl and isPubliclyAccessible must be true, ensuring no study data is surre")
+    (:meaning "invariant"))
+
+  (class :rd-social-sciences-isic-7220/FindingsReport
+    (:extends [:kotoba/Resource])
+    (:implements [:rd-social-sciences-isic-7220/DomainGovernedArtifact])
+    (:primary-key :rd-social-sciences-isic-7220/entityId)
+    (:required [:rd-social-sciences-isic-7220/entityId :rd-social-sciences-isic-7220/publicationDate :rd-social-sciences-isic-7220/doi :rd-social-sciences-isic-7220/dataRepositoryUrl :rd-social-sciences-isic-7220/citationCount :rd-social-sciences-isic-7220/isPubliclyAccessible])
+    (:invariant "GovernanceLedger entries are append-only; once recordedAt is set, no subsequent mutation of actionType, actorIdentity, or ledgerHash is perm")
+    (:meaning "invariant"))
+
+  (class :rd-social-sciences-isic-7220/GovernanceLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:rd-social-sciences-isic-7220/DomainGovernedArtifact])
+    (:primary-key :rd-social-sciences-isic-7220/entityId)
+    (:required [:rd-social-sciences-isic-7220/entityId :rd-social-sciences-isic-7220/actionType :rd-social-sciences-isic-7220/actorIdentity :rd-social-sciences-isic-7220/recordedAt :rd-social-sciences-isic-7220/ledgerHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit ledger entry recording governance actions, decisions, and state transitions across the research pipeline."))
+
+  (relation :rd-social-sciences-isic-7220/studyHasRegulatoryAssessment
+    (:from :rd-social-sciences-isic-7220/StudyIntake)
+    (:to :rd-social-sciences-isic-7220/RegulatoryAssessment)
+    (:foreign-key :rd-social-sciences-isic-7220/entityId))
+
+  (relation :rd-social-sciences-isic-7220/studyHasReproducibilityScreening
+    (:from :rd-social-sciences-isic-7220/StudyIntake)
+    (:to :rd-social-sciences-isic-7220/ReproducibilityScreening)
+    (:foreign-key :rd-social-sciences-isic-7220/entityId))
+
+  (relation :rd-social-sciences-isic-7220/studyHasEthicsReview
+    (:from :rd-social-sciences-isic-7220/StudyIntake)
+    (:to :rd-social-sciences-isic-7220/EthicsReview)
+    (:foreign-key :rd-social-sciences-isic-7220/entityId))
+
+  (relation :rd-social-sciences-isic-7220/studyProducesFindingsReport
+    (:from :rd-social-sciences-isic-7220/StudyIntake)
+    (:to :rd-social-sciences-isic-7220/FindingsReport)
+    (:foreign-key :rd-social-sciences-isic-7220/entityId))
+
+  (relation :rd-social-sciences-isic-7220/governanceLedgerCoversStudy
+    (:from :rd-social-sciences-isic-7220/GovernanceLedger)
+    (:to :rd-social-sciences-isic-7220/StudyIntake)
+    (:foreign-key :rd-social-sciences-isic-7220/entityId))
+
+  (action :rd-social-sciences-isic-7220/submit-study-intake
+    (:target :rd-social-sciences-isic-7220/StudyIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new study intake record and initiates the ISIC-7220 research pipeline for social-sciences-and-humanities projects."))
+
+  (action :rd-social-sciences-isic-7220/conduct-regulatory-assessment
+    (:target :rd-social-sciences-isic-7220/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a per-jurisdiction research-integrity regulatory assessment for a study, evaluating compliance against local governance frameworks."))
+
+  (action :rd-social-sciences-isic-7220/screen-reproducibility-risk
+    (:target :rd-social-sciences-isic-7220/ReproducibilityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a data-reproducibility-risk screening on a study to evaluate whether its data and methodology can be independently reproduced."))
+
+  (action :rd-social-sciences-isic-7220/initiate-ethics-review
+    (:target :rd-social-sciences-isic-7220/EthicsReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a human-subjects-research ethics review screening for studies involving human participants."))
+
+  (action :rd-social-sciences-isic-7220/publish-findings-report
+    (:target :rd-social-sciences-isic-7220/FindingsReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes the final findings report for a completed study, ensuring open-access compliance and data-sovereignty preservation."))
+
+  (action :rd-social-sciences-isic-7220/append-governance-ledger-entry
+    (:target :rd-social-sciences-isic-7220/GovernanceLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable audit entry in the governance ledger for any state transition or governance decision within the pipeline."))
+
+)
