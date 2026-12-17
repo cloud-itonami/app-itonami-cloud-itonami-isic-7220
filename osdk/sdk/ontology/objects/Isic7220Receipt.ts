@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StudyIntake } from './StudyIntake.js';
+import type { Isic7220SchemeEntry } from './Isic7220SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EthicsReview {
+export namespace Isic7220Receipt {
   export type PropertyKeys =
-    | 'consentProtocol'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCleared'
-    | 'participantCount'
-    | 'reviewBoardId'
-    | 'reviewedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly studyIntake: $SingleLinkAccessor<StudyIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic7220SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentProtocol'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentProtocol: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace EthicsReview {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace EthicsReview {
     /**
      *   property status: active
      *
-     *   display name: 'IsCleared'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCleared: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantCount'
+     *   display name: 'ReceiptId'
      */
-    readonly participantCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReviewBoardId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewBoardId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'RootCid'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace EthicsReview {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EthicsReview, EthicsReview.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7220Receipt, Isic7220Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EthicsReview.Props = keyof EthicsReview.Props,
-  > = $Osdk.Instance<EthicsReview, OPTIONS, K>;
+    K extends keyof Isic7220Receipt.Props = keyof Isic7220Receipt.Props,
+  > = $Osdk.Instance<Isic7220Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EthicsReview.Props = keyof EthicsReview.Props,
+    K extends keyof Isic7220Receipt.Props = keyof Isic7220Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EthicsReview extends $ObjectTypeDefinition {
+export interface Isic7220Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EthicsReview';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7220Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EthicsReview.ObjectSet;
-    props: EthicsReview.Props;
-    linksType: EthicsReview.Links;
-    strictProps: EthicsReview.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EthicsReview';
-    description: 'Human-subjects-research ethics review record documenting screening and findings for studies involving human participants.';
-    displayName: 'Ethics Review';
+    objectSet: Isic7220Receipt.ObjectSet;
+    props: Isic7220Receipt.Props;
+    linksType: Isic7220Receipt.Links;
+    strictProps: Isic7220Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic7220Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-7220.';
+    displayName: 'ISIC-7220 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface EthicsReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      studyIntake: $ObjectMetadata.Link<StudyIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic7220SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentProtocol'
+       *   display name: 'CanonicalTargetId'
        */
-      consentProtocol: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface EthicsReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface EthicsReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCleared'
+       *   display name: 'OntologyVerificationState'
        */
-      isCleared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantCount'
+       *   display name: 'ReceiptId'
        */
-      participantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewBoardId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewBoardId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'RootCid'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface EthicsReview extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EthicsReview';
+    rid: 'ri.Isic7220Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EthicsReview = {
+export const Isic7220Receipt = {
   type: 'object',
-  apiName: 'EthicsReview',
+  apiName: 'Isic7220Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EthicsReview',
+    rid: 'ri.Isic7220Receipt',
   },
-} satisfies EthicsReview & { internalDoNotUseMetadata: { rid: string } } as EthicsReview;
+} satisfies Isic7220Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic7220Receipt;
